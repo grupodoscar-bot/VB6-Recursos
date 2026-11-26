@@ -9,3 +9,10 @@ ec8a396c40f0|comun/certificados-tbai/SectigoPublicServerAuthenticationRootE46.ce
 b9943dd2f582|comun/certificados-tbai/LEEME.txt|APP\certificados-tbai|*
 7d1499bb599f|comun/certificados-tbai/VERSION.txt|APP\certificados-tbai|*
 75c48b8a9e7a|comun/remoto/REMOTO.exe|APP|*
+c10669a82698|gestion/AyudaGestion.exe|APP|gestion
+6dd64fd31044|tpv/AyudaTpv.exe|APP|tpv
+22c7683f0d5f|barRestaurante/AyudaBarRestaurante.exe|APP|bar
+2edfa6011cdf|peluqueria/AyudaPeluqueria.exe|APP|peluqueria
+2e51766e4517|taller/AyudaTaller.exe|APP|taller
+0f7c5d67db08|carpintero/AyudaCarpintero.exe|APP|carpintero
+110b3cbb4777|cristaleria/AyudaCristaleria.exe|APP|cristaleria
