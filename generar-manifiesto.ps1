@@ -2,6 +2,11 @@
 # Regenera comun/manifiesto.txt (control de versiones por HASH) y lo sube.
 # El comun (DescargarRecursos) baja este manifiesto y descarga solo lo cambiado.
 # Ejecutar cuando se anada/actualice un recurso distribuible.
+#
+#   -SinSubir   genera el manifiesto y NO toca git. Lo usa publicar-ayuda.ps1, que hace el
+#               commit el mismo porque tiene que meter en el mismo commit los exes de la ayuda.
+param([switch]$SinSubir)
+
 $ErrorActionPreference = 'Stop'
 
 $repo       = 'Z:\VB6-Recursos'
@@ -26,6 +31,18 @@ $recursos = @(
     # manifiesto llega a los 7 y se renueva solo cuando cambie el hash. OJO: 34 MB,
     # descarga bloqueante al arrancar, pero UNA sola vez.
     @{ ruta = 'comun/remoto/REMOTO.exe'; destino = 'APP'; programas = '*' }
+    # LA AYUDA. Un visor por programa, y NO va en el comun: cada uno lleva DENTRO la ayuda de SU
+    # programa, asi que el de taller no le sirve de nada al del bar. Por eso cada entrada va
+    # filtrada a su programa y vive en su carpeta del repo.
+    # OJO: el nombre corto del bar en el filtro es 'bar', no 'barRestaurante' (ProgramaCortoActual,
+    # en vb6LIbreriasComunes\modFuncionesClaude.bas).
+    @{ ruta = 'gestion/AyudaGestion.exe'; destino = 'APP'; programas = 'gestion' }
+    @{ ruta = 'tpv/AyudaTpv.exe'; destino = 'APP'; programas = 'tpv' }
+    @{ ruta = 'barRestaurante/AyudaBarRestaurante.exe'; destino = 'APP'; programas = 'bar' }
+    @{ ruta = 'peluqueria/AyudaPeluqueria.exe'; destino = 'APP'; programas = 'peluqueria' }
+    @{ ruta = 'taller/AyudaTaller.exe'; destino = 'APP'; programas = 'taller' }
+    @{ ruta = 'carpintero/AyudaCarpintero.exe'; destino = 'APP'; programas = 'carpintero' }
+    @{ ruta = 'cristaleria/AyudaCristaleria.exe'; destino = 'APP'; programas = 'cristaleria' }
     # @{ ruta = 'comun/recursos/verifactu.bmp'; destino = 'APP'; programas = '*' }
     # @{ ruta = 'comun/otro.exe';               destino = 'APP'; programas = 'bar,gestion' }
 )
@@ -48,6 +65,11 @@ foreach ($r in $recursos) {
 
 [System.IO.File]::WriteAllText($manifiesto, (($lineas -join "`n") + "`n"), (New-Object System.Text.UTF8Encoding($false)))
 Write-Host ("Manifiesto -> " + $manifiesto) -ForegroundColor Green
+
+if ($SinSubir) {
+    Write-Host 'Manifiesto generado; no se sube (-SinSubir).' -ForegroundColor Yellow
+    return
+}
 
 # Subir (y limpiar el version.txt obsoleto del esquema anterior, si existe)
 $tok = (Get-Content 'Z:\_buildqueue\token.txt' -Raw).Trim()
